@@ -1,7 +1,7 @@
 <?php
 /** Theme setup. */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
-function ravand_shop_setup() {
+function bilgishoptheme_setup() {
 	load_theme_textdomain( 'bilgishoptheme', BILGISHOPTHEME_DIR . '/languages' );
 	add_theme_support( 'title-tag' );
 	add_theme_support( 'post-thumbnails' );
@@ -14,8 +14,11 @@ function ravand_shop_setup() {
 	add_theme_support( 'custom-logo', array( 'height' => 80, 'width' => 240, 'flex-height' => true, 'flex-width' => true ) );
 	add_theme_support( 'html5', array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script' ) );
 	add_theme_support( 'woocommerce', array( 'thumbnail_image_width' => 480, 'single_image_width' => 900 ) );
+	add_theme_support( 'wc-product-gallery-zoom' );
+	add_theme_support( 'wc-product-gallery-lightbox' );
+	add_theme_support( 'wc-product-gallery-slider' );
 	register_nav_menus( array( 'primary' => esc_html__( 'منوی اصلی', 'bilgishoptheme' ), 'footer' => esc_html__( 'منوی پابرگ', 'bilgishoptheme' ) ) );
 }
-add_action( 'after_setup_theme', 'ravand_shop_setup' );
-function ravand_shop_content_width() { $GLOBALS['content_width'] = apply_filters( 'ravand_shop_content_width', 1200 ); }
-add_action( 'after_setup_theme', 'ravand_shop_content_width', 0 );
+add_action( 'after_setup_theme', 'bilgishoptheme_setup' );
+function bilgishoptheme_content_width() { $GLOBALS['content_width'] = apply_filters( 'bilgishoptheme_content_width', 1200 ); }
+add_action( 'after_setup_theme', 'bilgishoptheme_content_width', 0 );

@@ -9,3 +9,4 @@ require_once BILGISHOPTHEME_DIR . '/inc/enqueue.php';
 require_once BILGISHOPTHEME_DIR . '/inc/template-tags.php';
 require_once BILGISHOPTHEME_DIR . '/inc/elementor.php';
 require_once BILGISHOPTHEME_DIR . '/inc/woocommerce.php';
+require_once BILGISHOPTHEME_DIR . '/inc/customizer.php';
