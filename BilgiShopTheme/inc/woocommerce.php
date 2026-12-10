@@ -28,3 +28,27 @@ function bilgishoptheme_shop_columns( $columns ) {
 	return in_array( $selected, array( 2, 3, 4, 5 ), true ) ? $selected : $columns;
 }
 add_filter( 'loop_shop_columns', 'bilgishoptheme_shop_columns' );
+
+function bilgishoptheme_mobile_product_bar() {
+	global $product;
+	if ( ! $product instanceof WC_Product || ! $product->is_purchasable() ) { return; }
+	?>
+	<div class="mobile-product-bar">
+		<span class="mobile-product-bar__price"><?php echo wp_kses_post( $product->get_price_html() ); ?></span>
+		<button type="button" class="mobile-product-bar__button" data-scroll-to-cart><?php esc_html_e( 'انتخاب و خرید', 'bilgishoptheme' ); ?></button>
+	</div>
+	<?php
+}
+add_action( 'woocommerce_after_single_product', 'bilgishoptheme_mobile_product_bar', 30 );
+
+function bilgishoptheme_recently_viewed_products() {
+	if ( ! is_product() || empty( $_COOKIE['woocommerce_recently_viewed'] ) ) { return; }
+	$viewed = array_slice( array_reverse( array_filter( array_map( 'absint', explode( '|', sanitize_text_field( wp_unslash( $_COOKIE['woocommerce_recently_viewed'] ) ) ) ) ) ), 0, 4 );
+	$current_id = get_queried_object_id();
+	$viewed    = array_values( array_diff( $viewed, array( $current_id ) ) );
+	if ( empty( $viewed ) ) { return; }
+	echo '<section class="recently-viewed-products" aria-labelledby="recently-viewed-title"><h2 id="recently-viewed-title">' . esc_html__( 'محصولات اخیراً مشاهده‌شده', 'bilgishoptheme' ) . '</h2>';
+	echo do_shortcode( '[products ids="' . esc_attr( implode( ',', $viewed ) ) . '" columns="4"]' );
+	echo '</section>';
+}
+add_action( 'woocommerce_after_single_product_summary', 'bilgishoptheme_recently_viewed_products', 30 );

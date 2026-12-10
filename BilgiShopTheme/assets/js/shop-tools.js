@@ -72,6 +72,12 @@
 		dialog.querySelector('[data-close-product-list]').focus();
 	}
 	document.addEventListener('click', function (event) {
+		var scrollButton = event.target.closest('[data-scroll-to-cart]');
+		if (scrollButton) {
+			var cartForm = document.querySelector('.single-product div.product form.cart');
+			if (cartForm) { cartForm.scrollIntoView({ behavior: 'smooth', block: 'center' }); var firstControl = cartForm.querySelector('select, input:not([type="hidden"]), button'); if (firstControl) firstControl.focus({ preventScroll: true }); }
+			return;
+		}
 		var action = event.target.closest('[data-product-action]');
 		if (action) {
 			var wrap = action.closest('[data-product-id]');
