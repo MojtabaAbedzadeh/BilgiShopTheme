@@ -1,0 +1,4 @@
+/* WordPress automatically loads this stylesheet on RTL sites. */
+body { direction: rtl; }
+.primary-navigation ul { padding-inline-start: 0; }
+.woocommerce .woocommerce-breadcrumb { direction: rtl; }

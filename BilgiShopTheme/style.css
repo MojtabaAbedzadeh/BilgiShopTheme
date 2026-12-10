@@ -1,0 +1,16 @@
+/*
+Theme Name: BilgiShopTheme
+Theme URI: https://example.com/bilgishoptheme
+Author: Theme Team
+Description: Lightweight WooCommerce storefront theme with Elementor support and RTL readiness.
+Version: 1.0.0
+Requires at least: 6.4
+Tested up to: 6.7
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: bilgishoptheme
+Tags: e-commerce, one-column, two-columns, custom-logo, custom-menu, featured-images, translation-ready
+*/
+:root{--ravand-text:#202124;--ravand-muted:#687078;--ravand-primary:#176b57;--ravand-border:#e6e9e7;--ravand-surface:#fff;--ravand-bg:#f7f8f7;--ravand-width:1200px;--ravand-radius:12px}
+*,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ravand-text);background:var(--ravand-bg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.7}a{color:var(--ravand-primary);text-underline-offset:.15em}img{max-width:100%;height:auto}button,input,select,textarea{font:inherit}.site-container{width:min(calc(100% - 2rem),var(--ravand-width));margin-inline:auto}.site-header,.site-footer{background:var(--ravand-surface)}.site-header{border-bottom:1px solid var(--ravand-border)}.header-inner,.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding-block:1rem}.site-branding{display:flex;align-items:center;gap:.75rem}.site-title{margin:0;font-size:1.35rem}.site-title a{color:inherit;text-decoration:none}.custom-logo{max-height:56px;width:auto}.primary-navigation ul{display:flex;flex-wrap:wrap;gap:1rem;margin:0;padding:0;list-style:none}.primary-navigation a{color:inherit;text-decoration:none}.site-main{min-height:60vh;padding-block:2rem 4rem}.content-card,.woocommerce ul.products li.product,.woocommerce div.product{background:var(--ravand-surface);border:1px solid var(--ravand-border);border-radius:var(--ravand-radius);padding:1.25rem}.woocommerce ul.products li.product{margin-bottom:1.5rem}.woocommerce ul.products li.product a img{border-radius:8px}.woocommerce ul.products li.product .button,.woocommerce a.button,.woocommerce button.button,.woocommerce input.button,.wp-element-button,button,input[type=submit]{display:inline-block;border:0;border-radius:999px;padding:.65rem 1.15rem;color:#fff;background:var(--ravand-primary);cursor:pointer;text-decoration:none}.woocommerce span.onsale{min-height:0;min-width:0;padding:.35rem .7rem;border-radius:999px;line-height:1.4;background:var(--ravand-primary)}.woocommerce .woocommerce-breadcrumb{color:var(--ravand-muted);margin-bottom:1.25rem}.site-footer{border-top:1px solid var(--ravand-border)}.skip-link{position:absolute;inset-inline-start:-9999px;top:0;z-index:999;padding:.75rem;background:#fff}.skip-link:focus{inset-inline-start:1rem}.screen-reader-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}@media(max-width:760px){.header-inner,.footer-inner{align-items:flex-start;flex-direction:column}.primary-navigation ul{gap:.5rem 1rem}.site-main{padding-top:1.25rem}}
