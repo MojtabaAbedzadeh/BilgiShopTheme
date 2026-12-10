@@ -22,3 +22,18 @@ function bilgishoptheme_setup() {
 add_action( 'after_setup_theme', 'bilgishoptheme_setup' );
 function bilgishoptheme_content_width() { $GLOBALS['content_width'] = apply_filters( 'bilgishoptheme_content_width', 1200 ); }
 add_action( 'after_setup_theme', 'bilgishoptheme_content_width', 0 );
+
+function bilgishoptheme_register_sidebars() {
+	register_sidebar(
+		array(
+			'name'          => esc_html__( 'فیلترهای فروشگاه', 'bilgishoptheme' ),
+			'id'            => 'shop-filters',
+			'description'   => esc_html__( 'ابزارک‌های فیلتر و دسته‌بندی در فروشگاه.', 'bilgishoptheme' ),
+			'before_widget' => '<section id="%1$s" class="widget %2$s">',
+			'after_widget'  => '</section>',
+			'before_title'  => '<h2 class="widget-title">',
+			'after_title'   => '</h2>',
+		)
+	);
+}
+add_action( 'widgets_init', 'bilgishoptheme_register_sidebars' );
